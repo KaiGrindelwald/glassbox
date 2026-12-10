@@ -1,0 +1,164 @@
+:root {
+  color-scheme: light dark;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+h1 {
+  font-family: ui-monospace, monospace;
+  margin: 0 0 0.5rem;
+}
+
+.model-badge {
+  opacity: 0.6;
+  font-size: 0.85rem;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.tab {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #8884;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tab.active {
+  background: #4667ff;
+  color: white;
+  border-color: #4667ff;
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.75rem 0;
+  flex-wrap: wrap;
+}
+
+.controls.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.controls label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+input {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #8886;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  flex: 1;
+  min-width: 3rem;
+}
+
+input[type="number"] {
+  width: 4rem;
+  flex: none;
+}
+
+button {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  border: none;
+  background: #4667ff;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.hint {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #e5484d;
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.heatmap-cell {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #0002;
+}
+
+.heatmap-col-label,
+.heatmap-row-label {
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: normal;
+  padding: 2px 4px;
+  white-space: pre;
+}
+
+.heatmap-col-label {
+  writing-mode: vertical-rl;
+  vertical-align: bottom;
+}
+
+.lens-cell {
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  background: #4667ff22;
+  border: 1px solid #8883;
+  padding: 2px 4px;
+  white-space: pre;
+  max-width: 6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.patch-results {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.kl {
+  flex-basis: 100%;
+}
+
+code {
+  font-size: 0.85rem;
+}
