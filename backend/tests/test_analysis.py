@@ -29,9 +29,12 @@ def test_logit_lens_final_layer_matches_model_output(bundle):
 
 
 def test_logit_lens_predicts_paris(bundle):
-    result = analysis.logit_lens(bundle, "The Eiffel Tower is in")
-    final = result["layers"][-1]["positions"][-1]["top_tokens"][0]
-    assert final.strip() == "Paris"
+    # "...is in" alone continues with " the" on GPT-2 small; "the city of" pins
+    # the slot to a city name. Top-5 rather than top-1 because GPT-2 small is
+    # weak at factual recall and the exact ranking is not the point here.
+    result = analysis.logit_lens(bundle, "The Eiffel Tower is in the city of")
+    final = result["layers"][-1]["positions"][-1]["top_tokens"]
+    assert "Paris" in [t.strip() for t in final]
 
 
 def test_attention_rows_sum_to_one(bundle):
