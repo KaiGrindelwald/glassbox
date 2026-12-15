@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app import analysis
 from app.model import get_bundle
@@ -17,27 +18,38 @@ app.add_middleware(
 )
 
 
+MAX_CHARS = 2000  # tokenization runs before the 64-token cap, so bound the raw text too
+
+
 class PromptRequest(BaseModel):
-    text: str
+    text: str = Field(max_length=MAX_CHARS)
 
 
 class AttentionRequest(BaseModel):
-    text: str
+    text: str = Field(max_length=MAX_CHARS)
     layer: int = 0
 
 
 class PatchRequest(BaseModel):
-    source_text: str
-    target_text: str
+    source_text: str = Field(max_length=MAX_CHARS)
+    target_text: str = Field(max_length=MAX_CHARS)
     layer_start: int
     layer_end: int
     pos_start: int
     pos_end: int
 
 
+# Hooks are registered on the one shared model, and FastAPI runs sync endpoints in a
+# thread pool. Without this lock a logit-lens request overlapping a patch request
+# would run with the patch hooks live and return wrong numbers. The work is
+# CPU-bound on a single model anyway, so serialising costs no throughput.
+_model_lock = threading.Lock()
+
+
 def _run(fn, *args):
     try:
-        return fn(get_bundle(), *args)
+        with _model_lock:
+            return fn(get_bundle(), *args)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
